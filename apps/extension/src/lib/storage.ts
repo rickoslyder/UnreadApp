@@ -24,3 +24,15 @@ export async function setApiBase(apiBase: string): Promise<void> {
   });
 }
 
+export async function getTagInput(): Promise<string> {
+  return new Promise((resolve) => {
+    chrome.storage.local.get(['tagInput'], (result) => resolve(result.tagInput || ''));
+  });
+}
+
+export async function setTagInput(tagInput: string): Promise<void> {
+  return new Promise((resolve) => {
+    chrome.storage.local.set({ tagInput }, () => resolve());
+  });
+}
+

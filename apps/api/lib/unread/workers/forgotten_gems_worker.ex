@@ -7,6 +7,7 @@ defmodule Unread.Workers.ForgottenGemsWorker do
   alias Unread.Accounts
   alias Unread.Captures.Capture
   alias Unread.Digests
+  alias Unread.Workers.SendDigestWorker
   alias Unread.Digests.Grouper
 
   @impl Oban.Worker
@@ -25,13 +26,18 @@ defmodule Unread.Workers.ForgottenGemsWorker do
         groups = Grouper.group_captures(stale)
         top_story = Grouper.top_story(stale)
 
-        Digests.create_digest(%{
+        {:ok, digest} =
+          Digests.create_digest(%{
           user_id: user.id,
           top_story_id: top_story && top_story.id,
           groups: groups,
           item_count: length(stale),
           scheduled_for: DateTime.utc_now()
-        })
+          })
+
+        %{digest_id: digest.id}
+        |> SendDigestWorker.new()
+        |> Oban.insert()
       end
     end)
 

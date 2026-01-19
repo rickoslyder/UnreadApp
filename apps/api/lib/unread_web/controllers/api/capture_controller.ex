@@ -76,6 +76,7 @@ defmodule UnreadWeb.API.CaptureController do
     user = conn.assigns.current_user
     capture = Captures.get_capture_for_user!(user.id, id)
     {:ok, updated} = Captures.archive_capture(capture)
+    Analytics.track("capture_archived", user.id, %{capture_id: capture.id, source: "api"})
     render(conn, :show, capture: updated)
   end
 

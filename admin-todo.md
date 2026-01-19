@@ -2,7 +2,7 @@
 
 ## Critical
 - [ ] Wire full user signup (password hashing, validation) and login error handling.
-- [ ] Add plan gating to API and LiveView routes (use `PlanGatePlug`).
+- [~] Add plan gating to API and LiveView routes (digests gated; extend to other features).
 - [ ] Replace inline HTML digest email with React Email rendering (use `packages/emails`).
 - [ ] Build extension auth flow (login token storage, refresh).
 
@@ -16,11 +16,11 @@
 - [ ] AI-based digest grouping/top story (currently rule-based).
 - [ ] Weekend “Deep Dive” digest.
 - [ ] Retry/backoff for email sends and a delivery log.
-- [ ] “Forgotten Gems” monthly digest should send via email.
+- [x] “Forgotten Gems” monthly digest should send via email.
 
 ## Capture Clients
 - [ ] Extension: element capture should produce image (not just text).
-- [ ] Extension: tag input should persist and send tags.
+- [x] Extension: tag input should persist and send tags.
 - [ ] Extension: capture status UI (queued/processing/resurfaced).
 - [ ] Safari packaging for extension.
 - [ ] iOS share sheet implementation (currently placeholder).
@@ -32,11 +32,11 @@
 
 ## Billing & Teams
 - [ ] Team billing workflows (seat counts, shared tags, admin roles).
-- [ ] Billing UI: upgrade/downgrade/cancel via portal.
+- [x] Billing UI: upgrade/downgrade/cancel via portal.
 - [ ] Webhook validation + idempotency.
 
 ## Analytics
-- [ ] Track additional events (signup, onboarding completed, search, archive).
+- [~] Track additional events (onboarding completed + archive tracked; add signup/search).
 - [ ] Surface “Unread Ratio” in dashboard.
 - [ ] Optional PostHog integration.
 

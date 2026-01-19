@@ -7,7 +7,7 @@ defmodule UnreadWeb do
         layouts: [html: UnreadWeb.Layouts]
 
       import Plug.Conn
-      import UnreadWeb.Gettext
+      use Gettext, backend: UnreadWeb.Gettext
       alias UnreadWeb.Router.Helpers, as: Routes
     end
   end
@@ -22,7 +22,7 @@ defmodule UnreadWeb do
         only: [get_flash: 1, view_module: 1, view_template: 1]
 
       import UnreadWeb.ErrorHelpers
-      import UnreadWeb.Gettext
+      use Gettext, backend: UnreadWeb.Gettext
       alias UnreadWeb.Router.Helpers, as: Routes
     end
   end
@@ -65,6 +65,7 @@ defmodule UnreadWeb do
       import Phoenix.LiveView.Helpers
       import Phoenix.Component
       import UnreadWeb.CoreComponents
+      use Gettext, backend: UnreadWeb.Gettext
       alias UnreadWeb.Router.Helpers, as: Routes
     end
   end

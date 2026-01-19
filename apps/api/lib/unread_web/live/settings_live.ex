@@ -68,6 +68,11 @@ defmodule UnreadWeb.SettingsLive do
           Upgrade to Pro
         </button>
       </form>
+      <form action="/app/billing/portal" method="post" class="space-y-2">
+        <button class="rounded-md border border-zinc-700 px-3 py-2 text-sm text-zinc-300">
+          Manage billing
+        </button>
+      </form>
       <div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
         <p class="text-sm text-zinc-300">Team</p>
         <p class="text-xs text-zinc-500">Invite teammates and share tags (coming soon).</p>

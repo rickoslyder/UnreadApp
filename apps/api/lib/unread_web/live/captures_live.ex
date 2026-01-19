@@ -1,6 +1,7 @@
 defmodule UnreadWeb.CapturesLive do
   use UnreadWeb, :live_view
 
+  alias Unread.Analytics
   alias Unread.Captures
   alias UnreadWeb.Live.Components.CaptureCard
   alias UnreadWeb.LiveHelpers
@@ -16,6 +17,7 @@ defmodule UnreadWeb.CapturesLive do
     user = socket.assigns.current_user
     capture = Captures.get_capture_for_user!(user.id, id)
     {:ok, _} = Captures.archive_capture(capture)
+    Analytics.track("capture_archived", user.id, %{capture_id: capture.id})
     {:noreply, load_captures(socket, socket.assigns.page)}
   end
 

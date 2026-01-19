@@ -1,14 +1,24 @@
 defmodule UnreadWeb.DigestShowLive do
   use UnreadWeb, :live_view
 
+  alias Unread.Billing
   alias Unread.Digests
   alias UnreadWeb.LiveHelpers
 
   @impl true
   def mount(%{"id" => id}, session, socket) do
     socket = LiveHelpers.assign_current_user(socket, session)
-    digest = Digests.get_digest!(id)
-    {:ok, assign(socket, digest: digest)}
+    user = socket.assigns.current_user
+
+    if Billing.feature_allowed?(user, :digest_access) do
+      digest = Digests.get_digest!(id)
+      {:ok, assign(socket, digest: digest)}
+    else
+      {:ok,
+       socket
+       |> put_flash(:error, "Upgrade to access digests.")
+       |> push_navigate(to: "/app/settings")}
+    end
   end
 
   @impl true

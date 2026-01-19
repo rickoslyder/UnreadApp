@@ -1,8 +1,11 @@
 defmodule Unread.Billing do
-
   alias Unread.Repo
   alias Unread.Billing.{Subscription, StripeClient}
   alias Unread.Accounts.User
+
+  @free_features [:capture_create, :capture_list]
+  @pro_features [:digest_access, :search, :archive, :tags]
+  @team_features [:shared_tags, :team_digest, :admin_dashboard]
 
   def get_subscription_by_stripe_id(stripe_id) do
     Repo.get_by(Subscription, stripe_subscription_id: stripe_id)
@@ -28,6 +31,23 @@ defmodule Unread.Billing do
     user
     |> User.changeset(%{plan: plan})
     |> Repo.update()
+  end
+
+  def feature_allowed?(%User{} = user, feature) do
+    cond do
+      feature in @free_features -> true
+      user.plan == "trial" and not trial_expired?(user) -> true
+      user.plan in ["pro", "team"] and feature in @pro_features -> true
+      user.plan == "team" and feature in @team_features -> true
+      true -> false
+    end
+  end
+
+  def trial_expired?(%User{} = user) do
+    case user.trial_ends_at do
+      nil -> true
+      ends_at -> DateTime.compare(ends_at, DateTime.utc_now()) == :lt
+    end
   end
 
   def create_checkout_session(%User{} = user, price_key) do

@@ -17,6 +17,13 @@ defmodule UnreadWeb.Router do
     plug UnreadWeb.Plugs.RateLimitPlug
   end
 
+  pipeline :api_pro do
+    plug :accepts, ["json"]
+    plug UnreadWeb.Plugs.ApiAuthPlug
+    plug UnreadWeb.Plugs.RateLimitPlug
+    plug UnreadWeb.Plugs.PlanGatePlug, required_feature: :digest_access
+  end
+
   pipeline :api_public do
     plug :accepts, ["json"]
   end
@@ -65,6 +72,10 @@ defmodule UnreadWeb.Router do
     get "/captures/:id", CaptureController, :show
     post "/captures/:id/archive", CaptureController, :archive
     delete "/captures/:id", CaptureController, :delete
+  end
+
+  scope "/api/v1", UnreadWeb.API, as: :api do
+    pipe_through :api_pro
 
     get "/digests/today", DigestController, :today
     get "/digests", DigestController, :index

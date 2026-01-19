@@ -1,5 +1,5 @@
 defmodule UnreadWeb.Gettext do
   @moduledoc false
-  use Gettext, otp_app: :unread
+  use Gettext.Backend, otp_app: :unread
 end
 

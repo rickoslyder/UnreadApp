@@ -2,6 +2,7 @@ defmodule UnreadWeb.OnboardingLive do
   use UnreadWeb, :live_view
 
   alias Unread.Accounts
+  alias Unread.Analytics
   alias UnreadWeb.LiveHelpers
 
   @impl true
@@ -20,7 +21,11 @@ defmodule UnreadWeb.OnboardingLive do
   def handle_event("complete", _params, socket) do
     user = socket.assigns.current_user
     {:ok, _} = Accounts.update_user(user, %{onboarding_completed_at: DateTime.utc_now()})
-    {:noreply, push_redirect(socket, to: "/app")}
+    Analytics.track("onboarding_completed", user.id, %{
+      topics_selected: socket.assigns.topics
+    })
+
+    {:noreply, push_navigate(socket, to: "/app")}
   end
 
   @impl true
