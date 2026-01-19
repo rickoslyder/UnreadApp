@@ -1,0 +1,3 @@
+#!/bin/sh
+/app/bin/unread eval "Unread.Release.migrate"
+

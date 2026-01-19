@@ -1,0 +1,11 @@
+.envrc
+.env
+.env.*
+.DS_Store
+_build
+deps
+node_modules
+dist
+coverage
+.elixir_ls
+

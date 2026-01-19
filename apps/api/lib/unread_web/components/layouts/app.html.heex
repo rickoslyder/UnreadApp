@@ -1,0 +1,15 @@
+<div class="min-h-screen">
+  <nav class="border-b border-zinc-800 px-6 py-4 flex items-center justify-between">
+    <div class="text-lg font-semibold">Unread</div>
+    <div class="flex gap-4 text-sm text-zinc-300">
+      <a href="/app" class="hover:text-white">Dashboard</a>
+      <a href="/app/captures" class="hover:text-white">Captures</a>
+      <a href="/app/digests" class="hover:text-white">Digests</a>
+      <a href="/app/settings" class="hover:text-white">Settings</a>
+    </div>
+  </nav>
+  <main class="px-6 py-8">
+    <%= @inner_content %>
+  </main>
+</div>
+
