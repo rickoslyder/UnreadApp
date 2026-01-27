@@ -9,10 +9,18 @@ defmodule Unread.Workers.ProcessCaptureWorker do
   def perform(%Oban.Job{args: %{"capture_id" => capture_id}}) do
     capture = Captures.get_capture!(capture_id)
 
+    # Safety check: if the user is no longer entitled to AI processing (trial expired/free),
+    # do nothing and avoid burning tokens.
+    user = Unread.Accounts.get_user!(capture.user_id)
+
     if capture.processed_at do
       :ok
     else
-      process_capture(capture)
+      if Unread.Billing.feature_allowed?(user, :digest_access) do
+        process_capture(capture)
+      else
+        :ok
+      end
     end
   end
 

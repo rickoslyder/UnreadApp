@@ -36,7 +36,7 @@ config :unread, Unread.Mailer,
   from_email: System.get_env("FROM_EMAIL") || "digest@tryunread.com"
 
 config :unread, Unread.Processing.AnthropicClient,
-  api_key: System.get_env("ANTHROPIC_API_KEY")
+  api_key: System.get_env("CLAUDE_CODE_OAUTH_TOKEN") || System.get_env("ANTHROPIC_API_KEY")
 
 config :unread, Unread.Processing.VoyageClient,
   api_key: System.get_env("VOYAGE_API_KEY")

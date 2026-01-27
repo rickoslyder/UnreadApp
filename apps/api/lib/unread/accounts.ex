@@ -9,8 +9,15 @@ defmodule Unread.Accounts do
   end
 
   def list_digest_users do
+    now = DateTime.utc_now()
+
     User
     |> where([u], u.digest_enabled == true)
+    |> where(
+      [u],
+      u.plan in ["pro", "team"] or
+        (u.plan == "trial" and not is_nil(u.trial_ends_at) and u.trial_ends_at > ^now)
+    )
     |> Repo.all()
   end
 

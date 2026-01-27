@@ -2,6 +2,7 @@ defmodule Unread.Captures do
   import Ecto.Query
 
   alias Unread.Repo
+  alias Unread.Billing
   alias Unread.Captures.{Capture, Tag, UrlCanonicalizer, DuplicateDetector}
 
   def get_capture!(id), do: Repo.get!(Capture, id) |> Repo.preload(:tags)
@@ -64,9 +65,13 @@ defmodule Unread.Captures do
       {:ok, capture} ->
         maybe_attach_tags(capture, user, tags)
 
-        %{capture_id: capture.id}
-        |> Unread.Workers.ProcessCaptureWorker.new(priority: if(capture.urgent, do: 0, else: 2))
-        |> Oban.insert()
+        # Reverse-trial economics: after trial expires (or free plan), captures are allowed
+        # but AI processing + digest generation must stop.
+        if Billing.feature_allowed?(user, :digest_access) do
+          %{capture_id: capture.id}
+          |> Unread.Workers.ProcessCaptureWorker.new(priority: if(capture.urgent, do: 0, else: 2))
+          |> Oban.insert()
+        end
 
         {:ok, capture}
 

@@ -23,14 +23,10 @@ defmodule UnreadWeb.Plugs.RateLimitPlug do
             |> assign(:rate_limited, :queued)
 
           {:deny, :daily} ->
+            # Spec: never reject. Defer processing instead.
             conn
-            |> put_status(429)
-            |> put_resp_header("retry-after", "3600")
-            |> json(%{
-              error: "Daily limit reached",
-              message: "You've saved a lot today! Items will process overnight."
-            })
-            |> halt()
+            |> put_resp_header("x-ratelimit-queued", "true")
+            |> assign(:rate_limited, :queued)
         end
     end
   end
